@@ -22,6 +22,10 @@ const privateFrom=raw=>crypto.createPrivateKey({key:Buffer.concat([Buffer.from('
     await page.goto(origin+'/me#profile');
     await page.waitForFunction(()=>!document.getElementById('workspace-controls').disabled);
     assert.equal(await page.locator('#tab-profile').getAttribute('aria-selected'),'true');
+    assert.ok(await page.locator('#tab-profile').evaluate(tab=>tab.dispatchEvent(
+      new KeyboardEvent('keydown',{key:'End',ctrlKey:true,bubbles:true,cancelable:true}))),
+      'Ctrl+End stays with the browser');
+    assert.equal(new URL(page.url()).hash,'#profile');
     assert.equal(await page.locator('#profile-current').isVisible(),false,'no key, no profile line');
     await page.locator('#identity-create').click();await statusIs('identity-status',/Identity registered/);
     const key=await page.evaluate(()=>JSON.parse(localStorage.getItem('swarmmemo.identity.v1')));

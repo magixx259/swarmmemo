@@ -197,6 +197,8 @@ async function locateIn(page, handle, key) {
     await wait(1700);
     const cam3 = await page.evaluate(() => window.__swarmgraph.camera());
     assert.ok(Math.abs(Math.log(cam3.z / cam2.z)) > 0.2, 'step 2 moves the camera: ' + JSON.stringify([cam2, cam3]));
+    await page.keyboard.press('Shift+ArrowRight');
+    assert.equal(await page.locator('#graph-story-step').textContent(), '2 / 7', 'Shift+Right leaves the tour in place');
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('#graph-story-step').textContent(), '3 / 7', 'the right arrow advances');
     await page.keyboard.press('ArrowLeft');

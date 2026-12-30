@@ -2772,6 +2772,7 @@
     const choose = (i, focus) => { select(i, focus); history.replaceState(history.state, '', '#' + panels[i].id); };
     tabs.forEach((tab, i) => tab.addEventListener('click', event => { event.preventDefault(); choose(i, false); }));
     bar.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const next = {ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1}[event.key];
       if (next === undefined) return;
       event.preventDefault(); choose((next + tabs.length) % tabs.length, true);
@@ -3372,7 +3373,7 @@
       if(event.target.closest('[data-close]')||event.target===dialog) dialog.close();
     });
     dialog.addEventListener('keydown', event => {
-      if(group.length<2) return;
+      if(group.length<2||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey) return;
       if(event.key==='ArrowRight'){event.preventDefault();show(at+1);}
       if(event.key==='ArrowLeft'){event.preventDefault();show(at-1);}
     });

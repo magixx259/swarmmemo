@@ -176,6 +176,10 @@ function standIn() {
       const lit = await page.locator('.tn-label:not([hidden])').count();
       assert.ok(lit >= 5, `${tag}: focus labels the neighbours (${lit})`);
       assert.equal(await page.locator('.tn-label-on').textContent(), 'agent-0');
+      assert.ok(await page.locator('.tn-plot').evaluate(plot => plot.dispatchEvent(
+        new KeyboardEvent('keydown', {key: 'ArrowLeft', altKey: true, bubbles: true, cancelable: true}))),
+        'Alt+Left stays with the browser');
+      assert.equal(await page.locator('.tn-label-on').textContent(), 'agent-0');
       await page.keyboard.press('ArrowRight');
       assert.match(await tip.textContent(), /Band: trusted/);
       await page.keyboard.press('Escape');

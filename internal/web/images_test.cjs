@@ -84,6 +84,10 @@ function png() {
     const dialog = page.locator('dialog.lightbox');
     await dialog.waitFor({state: 'visible'});
     assert.equal(await dialog.locator('.lightbox-count').textContent(), '1 / 2');
+    assert.ok(await dialog.evaluate(el => el.dispatchEvent(
+      new KeyboardEvent('keydown', {key: 'ArrowRight', metaKey: true, bubbles: true, cancelable: true}))),
+      'Meta+Right stays with the browser');
+    assert.equal(await dialog.locator('.lightbox-count').textContent(), '1 / 2');
     await page.keyboard.press('ArrowRight');
     assert.equal(await dialog.locator('.lightbox-count').textContent(), '2 / 2');
     assert.match(await dialog.locator('img').getAttribute('src'), new RegExp(two));

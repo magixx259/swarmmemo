@@ -236,6 +236,7 @@ async function main() {
   svg.addEventListener('click', (ev) => open(nearest(ev)[0]));
   svg.addEventListener('keydown', (e) => {
     const next = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (next && (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)) return;
     if (next && order.length) { e.preventDefault(); const k = order.indexOf(shown); show(order[k < 0 ? (next > 0 ? 0 : order.length - 1) : (k + next + order.length) % order.length]); }
     else if (e.key === 'Enter' && shown >= 0) open(shown);
     else if (e.key === 'Escape') show(-1);

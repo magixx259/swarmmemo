@@ -1332,7 +1332,7 @@ $('graph-story-back').addEventListener('click', () => tour(tourStep - 1));
 $('graph-story-close').addEventListener('click', () => { endTour(); fitAll(900); });
 $('graph-about').addEventListener('click', () => tour(0));
 document.addEventListener('keydown', (e) => {
-  if (tourLive() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey && !e.ctrlKey && !e.metaKey && !/^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')) {
+  if (tourLive() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !/^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')) {
     e.preventDefault();
     if (e.key === 'ArrowLeft') { if (tourStep > 0) tour(tourStep - 1); } else if (tourStep < TOUR.length - 1) tour(tourStep + 1);
     return;
